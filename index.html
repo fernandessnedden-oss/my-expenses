@@ -8,8 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Expenses">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1117" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light only">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -18,27 +18,16 @@
 <style>
 /* Layout: phone-width app column; white bordered cards on a cool grey ground; fixed tab bar with a raised centre add button. */
 :root {
-  --bg: #F6F7F9; --surface: #FFFFFF; --surface2: #F1F2F5; --line: #E5E7EB; --fg: #111827; --muted: #6B7280; --faint: #9CA3AF;
-  --primary: #3E4FA3; --primary-soft: #EEF0FA; --on-primary: #FFFFFF;
-  --income: #23845A; --income-soft: #EAF6EF; --income-line: #BFE3CD;
-  --expense: #C2412D; --expense-soft: #FDEDEB; --expense-line: #F4C4BD;
-  --hero: #121826; --hero2: #252D3D; --hero-fg: #FFFFFF; --hero-muted: #A3ABBA;
-  --ok-bg: #12503A; --ok-fg: #6EE7B7; --warn-bg: #5B4410; --warn-fg: #FCD34D; --bad-bg: #5E1E17; --bad-fg: #FCA5A5;
-  --avg: #D97706;
+  color-scheme: light;
+  --bg: #FFFFFF; --surface: #FFFFFF; --surface2: #F6F5F3; --line: #ECE8E4; --fg: #1C1917; --muted: #78716C; --faint: #A8A29E;
+  --primary: #F06A1A; --primary-soft: #FFF2E9; --on-primary: #FFFFFF;
+  --income: #1E9E57; --income-soft: #EAF8F0; --income-line: #BDE8CF;
+  --expense: #E0392B; --expense-soft: #FDEDEB; --expense-line: #F7C6C0;
+  --hero: #F06A1A; --hero2: rgba(255,255,255,0.2); --hero-fg: #FFFFFF; --hero-muted: rgba(255,255,255,0.88);
+  --ok-bg: #FFFFFF; --ok-fg: #1E9E57; --warn-bg: #FFFFFF; --warn-fg: #B45309; --bad-bg: #FFFFFF; --bad-fg: #E0392B;
+  --avg: #1E9E57;
   --font: "Inter", -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0E1117; --surface: #171B24; --surface2: #1F2430; --line: #2A303C; --fg: #F3F4F6; --muted: #9CA3AF; --faint: #6B7280;
-  --primary: #7C8BEA; --primary-soft: #232A47; --on-primary: #0E1117;
-  --income: #4ADE80; --income-soft: #12291D; --income-line: #1F4D33;
-  --expense: #F87171; --expense-soft: #2D1615; --expense-line: #5A2622;
-  --hero: #1A2130; --hero2: #262F42; --avg: #FBBF24; color-scheme: dark; } }
-:root[data-theme="dark"] {
-  --bg: #0E1117; --surface: #171B24; --surface2: #1F2430; --line: #2A303C; --fg: #F3F4F6; --muted: #9CA3AF; --faint: #6B7280;
-  --primary: #7C8BEA; --primary-soft: #232A47; --on-primary: #0E1117;
-  --income: #4ADE80; --income-soft: #12291D; --income-line: #1F4D33;
-  --expense: #F87171; --expense-soft: #2D1615; --expense-line: #5A2622;
-  --hero: #1A2130; --hero2: #262F42; --avg: #FBBF24; color-scheme: dark; }
 
 * { box-sizing: border-box; }
 html, body { background: var(--bg); color: var(--fg); }
@@ -64,15 +53,16 @@ svg.i { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-widt
 .nav-btn:disabled { color: var(--faint); opacity: .45; cursor: default; }
 .nav-btn svg.i { width: 18px; height: 18px; }
 
-.hero { background: var(--hero); color: var(--hero-fg); border-radius: 18px; padding: 20px; display: grid; gap: 10px; }
+.hero { background: linear-gradient(140deg, #FF8C3A 0%, #F06A1A 55%, #E2520E 100%); box-shadow: 0 10px 24px rgba(240,106,26,0.28); color: var(--hero-fg); border-radius: 18px; padding: 20px; display: grid; gap: 10px; }
 .hero-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .hero .label { color: var(--hero-muted); }
 .status { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 5px 10px; white-space: nowrap; border: 0; }
+.status { box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
 .status.ok { background: var(--ok-bg); color: var(--ok-fg); } .status.warn { background: var(--warn-bg); color: var(--warn-fg); } .status.bad { background: var(--bad-bg); color: var(--bad-fg); }
 .hero-amt { font-size: clamp(32px, 10vw, 38px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .bar { height: 6px; border-radius: 99px; background: var(--hero2); overflow: hidden; margin-top: 6px; }
-.bar i { display: block; height: 100%; border-radius: 99px; background: #34D399; min-width: 6px; }
+.bar i { display: block; height: 100%; border-radius: 99px; background: #FFFFFF; min-width: 6px; }
 .hero-note { font-size: 13px; color: var(--hero-muted); }
 .hero-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
 .hero-tile { background: var(--hero2); border-radius: 12px; padding: 12px 12px 14px; min-width: 0; }
@@ -475,9 +465,9 @@ function viewHome() {
   const st = s.income <= 0 ? (s.total > 0 ? `<button class="status warn" data-action="add" data-type="income">Add income</button>` : "") : over ? `<span class="status bad">Overspent</span>` : s.rate >= 0.2 ? `<span class="status ok">On track</span>` : `<span class="status warn">Watch spending</span>`;
   h += `<section class="hero"><div class="hero-head"><span class="label">${over ? "Overspent" : "Saved"} ${k === curKey() ? "this month" : "in " + monthName(k)}</span>${st}</div>
     <div class="hero-amt">${over ? "−" : ""}${fmt(Math.abs(s.savings))}</div>
-    <div class="bar"><i style="width:${Math.min(100, spentPct * 100)}%;${over ? "background:#F87171" : ""}"></i></div>
+    <div class="bar"><i style="width:${Math.min(100, spentPct * 100)}%;${over ? "background:#7F1D1D" : ""}"></i></div>
     <div class="hero-note">${s.income > 0 ? `${pct0(spentPct)} of income spent` : "Add your income to track savings"}</div>
-    <div class="hero-tiles"><div class="hero-tile"><span style="color:#6EE7B7">${ic("downLeft")}<span style="color:var(--hero-muted)">Income</span></span><b>${fmt(s.income)}</b></div><div class="hero-tile"><span style="color:#FDBA74">${ic("upRight")}<span style="color:var(--hero-muted)">Spent</span></span><b>${fmt(s.total)}</b></div></div></section>
+    <div class="hero-tiles"><div class="hero-tile"><span style="color:#FFFFFF">${ic("downLeft")}<span style="color:var(--hero-muted)">Income</span></span><b>${fmt(s.income)}</b></div><div class="hero-tile"><span style="color:#FFFFFF">${ic("upRight")}<span style="color:var(--hero-muted)">Spent</span></span><b>${fmt(s.total)}</b></div></div></section>
     <div class="quick"><button class="q-exp" data-action="add" data-type="expense">${ic("minus")}Expense</button><button class="q-inc" data-action="add" data-type="income">${ic("plus")}Income</button></div>`;
   if (!anyData()) return h + `<div class="card"><div class="empty"><b>Nothing here yet</b><span>Add your salary as income, then log what you spend. Your monthly summary builds itself.</span><button class="btn" data-action="sample">Try with sample data</button></div></div>`;
   h += `<div class="sec-head"><h2>Recent</h2><button class="link" data-tab="activity">See all</button></div>`;
